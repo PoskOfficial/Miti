@@ -91,16 +91,17 @@ const UserSettings = ({
         )}
 
         <DropdownMenuItem
-          onClick={() =>
-            i18n.changeLanguage(i18n.language === "en" ? "ne" : "en")
-          }
+          onClick={() => {
+            const isEnglish = (i18n.resolvedLanguage ?? i18n.language) === "en"
+            i18n.changeLanguage(isEnglish ? "ne" : "en")
+          }}
         >
           <img
-            src={i18n.language === "en" ? "/icons/np.png" : "/icons/en.png"}
-            alt={i18n.language === "en" ? "Nepali" : "English"}
+            src={(i18n.resolvedLanguage ?? i18n.language) === "en" ? "/icons/np.png" : "/icons/en.png"}
+            alt={(i18n.resolvedLanguage ?? i18n.language) === "en" ? "Nepali" : "English"}
             className="mr-2 h-4 "
           />
-          <span>{i18n.language === "en" ? "नेपाली" : "English"}</span>
+          <span>{(i18n.resolvedLanguage ?? i18n.language) === "en" ? "नेपाली" : "English"}</span>
         </DropdownMenuItem>
 
         <DropdownMenuItem onClick={toggleDarkMode}>
